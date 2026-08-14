@@ -122,8 +122,8 @@ score and the "why this is priority #1" in the same structured call.
 
 ## Author
 
-**Stefano Martiradonna** — Fractional Product Marketing, founder of the GTM Power System framework.
+**Stefano Martiradonna**, Fractional Product Marketing, founder of the GTM Power System framework.
 
 - Newsletter: [da 0 al PMF](https://daozeroalpmf.substack.com)
 - LinkedIn: [stefanomartiradonna](https://linkedin.com/in/stefanomartiradonna)
-- Skills I built for this kind of work: [claude-skills](https://github.com/martiraste-lgtm/claude-skills)
+- Skills I built for this kind of work: [claude-skills](https://github.com/stefanomartiradonna/claude-skills)
