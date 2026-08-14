@@ -7,6 +7,11 @@ what actually matters.
 Built on my own GTM framework: 16 interconnected elements across three layers, each
 one scored, tagged and connected to the others it affects.
 
+### ▶ [Try it live](https://backend-friend.lovable.app/)
+
+Paste your GTM notes or upload a PDF, get the scored audit back. No signup.
+The interface is in Italian, the analysis works on documents in any language.
+
 ## The Problem
 
 Early-stage B2B founders live with their GTM strategy fragmented across chat threads, 
@@ -47,8 +52,12 @@ calling Claude (Anthropic) with structured tool-use output.
 
 ## What's in this repo
 
-This repository holds the **analysis engine and the knowledge layer**. The React
-frontend is deployed separately and is not included here.
+This repository holds the **analysis engine and the knowledge layer**: the part that
+decides what a good answer looks like for each of the 16 elements, and how to score
+the gap when it isn't there.
+
+The React frontend is deployed separately, [live here](https://backend-friend.lovable.app/),
+and is not included in this repo.
 
 ```
 knowledge-modules/     16 GTM elements, 4 files each (64 total)
