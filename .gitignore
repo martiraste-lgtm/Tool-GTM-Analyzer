@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+
+# Supabase local state: contains the project ref and pooler URL
+supabase/.temp/
+.env
+.env.*

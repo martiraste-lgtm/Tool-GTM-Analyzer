@@ -1,10 +1,11 @@
-# Tool-GTM-Analyzer
-Tool che analizza il tuo Go to Market. Creato sul mio framework di GTM. Analizza i tuoi documenti sui 16 differenti elementi che fanno parte del gtm, come: ICP, Alternatives, Product, POV, ecc...e ti crea un Audit che ti spiega dove sei più debole.  
 # GTM Power System
 
-A diagnostic tool that turns scattered Go-To-Market materials into a structured, 
-scored audit — so founders and GTM leaders stop debating opinions and start fixing 
+A diagnostic tool that turns scattered Go-To-Market materials into a structured,
+scored audit, so founders and GTM leaders stop debating opinions and start fixing
 what actually matters.
+
+Built on my own GTM framework: 16 interconnected elements across three layers, each
+one scored, tagged and connected to the others it affects.
 
 ## The Problem
 
@@ -43,6 +44,37 @@ The flow: Landing → Paste/Upload → Loading (with narrative microcopy) → Co
 
 **Stack**: React + Vite + TypeScript, Tailwind + shadcn/ui, Supabase Edge Function 
 calling Claude (Anthropic) with structured tool-use output.
+
+## What's in this repo
+
+This repository holds the **analysis engine and the knowledge layer**. The React
+frontend is deployed separately and is not included here.
+
+```
+knowledge-modules/     16 GTM elements, 4 files each (64 total)
+│                      deep_dive · examples · recognition_signals · scoring_criteria
+│                      01_status_quo → 16_four_week_plan
+│
+sql/                   16 seed migrations that load the knowledge modules
+│                      into the Supabase `knowledge_modules` table
+│
+supabase/functions/
+└── analyze-gtm/       The Deno Edge Function: assembles the prompt, sends
+                       documents to Claude as native PDF blocks, forces a
+                       strict JSON schema via tool-use, returns 16 scored
+                       elements plus 3 ranked priorities
+
+source/                The GTM Power System framework itself, and the prompt
+                       chain the knowledge modules were derived from
+
+fase-a/                Analysis plan for the scoring design
+```
+
+The interesting part is `knowledge-modules/`. Each of the 16 elements carries its
+own scoring criteria and recognition signals, so the model is not asked to judge
+"is this ICP good" in the abstract. It is given what a strong answer looks like for
+that specific element, what signals indicate the founder is describing an ICP when
+they think they are describing an ECP, and how to score the gap.
 
 ## Tradeoffs and Decisions
 
@@ -85,3 +117,13 @@ tag, depending on cascade risk. The priority ranking algorithm can't be purely
 mechanical — it needs the model to reason about *relationships* between elements, 
 not just individual scores. This is where tool-use shines: you can ask for both the 
 score and the "why this is priority #1" in the same structured call.
+
+---
+
+## Author
+
+**Stefano Martiradonna** — Fractional Product Marketing, founder of the GTM Power System framework.
+
+- Newsletter: [da 0 al PMF](https://daozeroalpmf.substack.com)
+- LinkedIn: [stefanomartiradonna](https://linkedin.com/in/stefanomartiradonna)
+- Skills I built for this kind of work: [claude-skills](https://github.com/martiraste-lgtm/claude-skills)
